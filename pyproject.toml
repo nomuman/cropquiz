@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cropquiz"
+version = "0.1.0"
+description = "Turn your own photos into a single-file reveal quiz. No upload, metadata stripped."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["photo", "quiz", "game", "family", "privacy", "html"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+    "Topic :: Multimedia :: Graphics",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "mypy", "build"]
+
+[project.scripts]
+cropquiz = "cropquiz.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cropquiz = ["py.typed"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# Japanese punctuation is intentional in UI text and answer normalization
+ignore = ["RUF001"]
+
+[tool.ruff.lint.per-file-ignores]
+# the embedded HTML/JS template has long lines by nature
+"src/cropquiz/core.py" = ["E501"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"

@@ -1,0 +1,7 @@
+[
+  {"image": "park.jpg", "answer": "公園", "aliases": ["こうえん"],
+   "hint": "いつもの散歩コース", "mode": "tiles"},
+  {"image": "cake.jpg", "answer": "ケーキ", "choices": ["プリン", "アイス", "ケーキ"],
+   "mode": "blur"},
+  {"image": "train.jpg", "answer": "電車", "mode": "zoom", "focus": [40, 60]}
+]
